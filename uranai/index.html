@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>霊感サロン SAKI | 占い予約 & パワーストーン</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --a:#3d1a5e;--a2:#6b3fa0;--a3:#9b6cce;--ap:#f3eef9;--ap2:#ece3f7;
+  --gold:#b8860b;--gold2:#e6b800;
+  --bg:#fff;--bg2:#f8f5fc;--bg3:#f0ebf7;
+  --text:#1a1a1a;--text2:#555;--text3:#999;
+  --border:rgba(74,44,110,.12);--border2:rgba(74,44,110,.22);
+  --r:8px;--rl:12px;--rxl:16px;
+  --shadow:0 2px 12px rgba(61,26,94,.1);
+}
+body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Kaku Gothic ProN','Yu Gothic',sans-serif;background:#ede6f5;min-height:100vh}
+
+/* ── HEADER ── */
+header{background:var(--a);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.2)}
+.header-inner{max-width:1100px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{color:#f3eef9;font-size:20px;font-weight:700;letter-spacing:.06em}
+.logo span{color:#e6b800;margin:0 6px}
+nav{display:flex;gap:4px}
+.nav-btn{background:none;border:none;color:rgba(243,238,249,.7);padding:8px 16px;border-radius:var(--r);cursor:pointer;font-size:14px;font-weight:500;transition:all .15s}
+.nav-btn:hover,.nav-btn.active{background:rgba(255,255,255,.12);color:#f3eef9}
+.cart-btn{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);color:#f3eef9;padding:7px 14px;border-radius:var(--r);cursor:pointer;font-size:13px;display:flex;align-items:center;gap:6px}
+.cart-count{background:#e6b800;color:#1a1a1a;border-radius:50%;width:18px;height:18px;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+
+/* ── HERO ── */
+.hero{background:var(--a);padding:3.5rem 1.5rem 3rem;text-align:center}
+.hero-stars{font-size:18px;letter-spacing:8px;color:#e6b800;margin-bottom:.75rem}
+.hero h1{font-size:32px;font-weight:700;color:#f3eef9;letter-spacing:.06em;margin-bottom:.5rem}
+.hero p{font-size:14px;color:#c9a6f5;line-height:1.7}
+.hero-tabs{display:flex;gap:8px;justify-content:center;margin-top:1.5rem}
+.hero-tab{padding:10px 28px;border-radius:var(--rxl);font-size:14px;font-weight:600;cursor:pointer;border:2px solid rgba(255,255,255,.25);transition:all .15s;letter-spacing:.03em}
+.hero-tab.active{background:#e6b800;color:#1a1a1a;border-color:#e6b800}
+.hero-tab:not(.active){background:rgba(255,255,255,.1);color:#f3eef9}
+.hero-tab:not(.active):hover{background:rgba(255,255,255,.2)}
+
+main{max-width:1100px;margin:0 auto;padding:2rem 1.5rem 4rem}
+
+/* ── SECTION TITLES ── */
+.sec-title{font-size:20px;font-weight:700;color:var(--a);margin-bottom:1.5rem;display:flex;align-items:center;gap:.5rem}
+.sec-title::before{content:'';width:4px;height:22px;background:var(--gold2);border-radius:2px;flex-shrink:0}
+.sub-title{font-size:15px;font-weight:600;color:var(--a);margin-bottom:.75rem}
+
+/* ── PRICE TABLES ── */
+.price-section{margin-bottom:3rem}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:2rem}
+.price-card{background:var(--bg);border:1px solid var(--border2);border-radius:var(--rl);overflow:hidden;box-shadow:var(--shadow)}
+.price-card-head{padding:1rem 1.25rem .75rem;position:relative}
+.price-card-type{font-size:11px;font-weight:700;letter-spacing:.08em;color:var(--text3);margin-bottom:.3rem;text-transform:uppercase}
+.price-card-name{font-size:17px;font-weight:700;color:var(--a);margin-bottom:.3rem}
+.price-card-desc{font-size:12px;color:var(--text2);line-height:1.55}
+.price-card-body{padding:.75rem 1.25rem 1rem;background:var(--bg2)}
+.price-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px}
+.price-row:last-child{border-bottom:none}
+.price-row-label{color:var(--text2)}
+.price-row-val{font-weight:700;color:var(--a);font-size:14px}
+.price-badge{display:inline-block;font-size:10px;padding:2px 7px;border-radius:4px;background:var(--ap2);color:var(--a2);font-weight:600;margin-left:6px}
+.price-badge.pop{background:#fff3cd;color:#856404}
+.price-card-btn{width:100%;margin-top:.75rem;padding:9px;background:var(--a);color:#fff;border:none;border-radius:var(--r);font-size:13px;font-weight:600;cursor:pointer;letter-spacing:.03em;transition:background .15s}
+.price-card-btn:hover{background:var(--a2)}
+
+/* ── FORTUNE TELLER ── */
+.ft-section{background:var(--bg);border:1px solid var(--border2);border-radius:var(--rl);padding:1.5rem;margin-bottom:2rem;box-shadow:var(--shadow)}
+.ft-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:1.5rem}
+.ft-card{border:2px solid var(--border);border-radius:var(--rl);padding:1.25rem;text-align:center;cursor:pointer;transition:all .15s;background:var(--bg2)}
+.ft-card:hover{border-color:var(--a3)}
+.ft-card.selected{border-color:var(--a);background:var(--ap)}
+.ft-avatar{width:60px;height:60px;border-radius:50%;margin:0 auto .75rem;font-size:26px;background:var(--ap2);border:2px solid var(--a3);display:flex;align-items:center;justify-content:center}
+.ft-name{font-size:15px;font-weight:700;color:var(--text);margin-bottom:.25rem}
+.ft-spec{font-size:11px;color:var(--text2);line-height:1.5;margin-bottom:.35rem}
+.ft-rating{font-size:12px;color:var(--gold)}
+.ft-saki-badge{font-size:10px;background:var(--gold2);color:#1a1a1a;padding:2px 8px;border-radius:10px;font-weight:700;display:inline-block;margin-bottom:.4rem}
+
+/* ── RESERVATION ── */
+.res-section{background:var(--bg);border:1px solid var(--border2);border-radius:var(--rl);padding:1.5rem;margin-bottom:2rem;box-shadow:var(--shadow)}
+.step-bar{display:flex;margin-bottom:1.5rem;border-radius:var(--r);overflow:hidden;border:1px solid var(--border2)}
+.step{flex:1;padding:9px 4px;text-align:center;font-size:11px;color:var(--text3);background:var(--bg2);border-right:1px solid var(--border);transition:all .2s}
+.step:last-child{border-right:none}
+.step.active{color:var(--a);background:var(--ap);font-weight:700}
+.step.done{color:var(--a2);background:#f0ebf7}
+.step-num{display:block;font-size:16px;font-weight:700;margin-bottom:2px}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:.75rem}
+.cal-nav{background:none;border:1px solid var(--border2);border-radius:var(--r);padding:5px 12px;cursor:pointer;font-size:12px;color:var(--text)}
+.cal-nav:hover{background:var(--bg2)}
+.cal-month-lbl{font-size:15px;font-weight:700;color:var(--text)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:1rem}
+.cal-dow{text-align:center;font-size:11px;color:var(--text2);padding:3px 0;font-weight:600}
+.cal-day{text-align:center;padding:8px 3px;font-size:12px;border-radius:6px;cursor:pointer;color:var(--text);transition:all .1s}
+.cal-day:hover:not(.empty):not(.past){background:var(--ap2);color:var(--a)}
+.cal-day.selected{background:var(--a);color:#fff;font-weight:700}
+.cal-day.empty,.cal-day.past{cursor:default;color:var(--text3)}
+.cal-day.today{font-weight:700;outline:1.5px solid var(--a3)}
+.time-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:7px;margin-bottom:1rem}
+.time-btn{border:1.5px solid var(--border2);border-radius:var(--r);padding:8px;font-size:12px;cursor:pointer;text-align:center;background:var(--bg2);color:var(--text);transition:all .1s}
+.time-btn:hover:not(.full){border-color:var(--a2);background:var(--ap);color:var(--a)}
+.time-btn.selected{background:var(--a);color:#fff;border-color:var(--a);font-weight:700}
+.time-btn.full{background:#f5f5f5;color:var(--text3);cursor:not-allowed;font-size:11px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+@media(max-width:560px){.form-grid{grid-template-columns:1fr}}
+.form-grid.single{grid-template-columns:1fr}
+.form-lbl{font-size:12px;color:var(--text2);font-weight:600;margin-bottom:4px}
+.form-lbl span{color:#c0392b}
+input,select,textarea{width:100%;padding:9px 11px;border:1.5px solid var(--border2);border-radius:var(--r);font-size:14px;background:var(--bg);color:var(--text);font-family:inherit;outline:none;transition:border-color .15s}
+input:focus,select:focus,textarea:focus{border-color:var(--a);box-shadow:0 0 0 3px rgba(61,26,94,.08)}
+textarea{resize:vertical;min-height:75px}
+.summary-box{background:var(--ap);border:1.5px solid var(--a3);border-radius:var(--rl);padding:1.25rem;margin-bottom:1.25rem}
+.sum-row{display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid rgba(107,63,160,.15)}
+.sum-row:last-child{border-bottom:none}
+.sum-row.total{font-weight:700;font-size:15px;color:var(--a);margin-top:6px;padding-top:10px;border-top:1.5px solid var(--a3);border-bottom:none}
+.btn{width:100%;padding:12px;border:none;border-radius:var(--rl);font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.03em;transition:all .15s}
+.btn-main{background:var(--a);color:#fff}
+.btn-main:hover{background:var(--a2)}
+.btn-off{background:var(--bg3);color:var(--text3);cursor:not-allowed}
+.notice{background:var(--bg2);border-radius:var(--r);padding:.7rem 1rem;font-size:11px;color:var(--text2);line-height:1.7;margin-top:.75rem;border-left:3px solid var(--a3)}
+.success-box{text-align:center;padding:2.5rem 1.5rem}
+.success-icon{width:56px;height:56px;background:var(--a);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:22px;color:#fff}
+
+/* ── POWER STONE SHOP ── */
+.shop-filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+.filter-btn{padding:7px 16px;border-radius:20px;border:1.5px solid var(--border2);font-size:12px;font-weight:600;cursor:pointer;background:var(--bg);color:var(--text2);transition:all .15s}
+.filter-btn.active,.filter-btn:hover{background:var(--a);color:#fff;border-color:var(--a)}
+.stone-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.stone-card{background:var(--bg);border:1px solid var(--border2);border-radius:var(--rl);overflow:hidden;box-shadow:var(--shadow);transition:transform .15s}
+.stone-card:hover{transform:translateY(-2px)}
+.stone-img{height:130px;display:flex;align-items:center;justify-content:center;font-size:52px;position:relative}
+.stone-tag{position:absolute;top:8px;left:8px;font-size:10px;padding:3px 8px;border-radius:4px;font-weight:700}
+.stone-tag.new{background:#e6b800;color:#1a1a1a}
+.stone-tag.pop{background:#e74c3c;color:#fff}
+.stone-tag.sale{background:#27ae60;color:#fff}
+.stone-body{padding:.9rem 1rem}
+.stone-name{font-size:14px;font-weight:700;color:var(--text);margin-bottom:.2rem}
+.stone-effect{font-size:11px;color:var(--a2);font-weight:600;margin-bottom:.3rem}
+.stone-desc{font-size:11px;color:var(--text2);line-height:1.55;margin-bottom:.7rem}
+.stone-footer{display:flex;align-items:center;justify-content:space-between}
+.stone-price{font-size:16px;font-weight:700;color:var(--a)}
+.stone-price-orig{font-size:11px;color:var(--text3);text-decoration:line-through;margin-left:6px}
+.add-cart-btn{background:var(--a);color:#fff;border:none;border-radius:var(--r);padding:7px 14px;font-size:12px;font-weight:600;cursor:pointer;transition:background .15s}
+.add-cart-btn:hover{background:var(--a2)}
+.add-cart-btn.added{background:#27ae60}
+
+/* ── CART ── */
+.cart-panel{background:var(--bg);border:1.5px solid var(--border2);border-radius:var(--rl);padding:1.25rem;margin-top:1.5rem;box-shadow:var(--shadow)}
+.cart-item{display:flex;align-items:center;gap:.75rem;padding:9px 0;border-bottom:1px solid var(--border)}
+.cart-item:last-of-type{border-bottom:none}
+.cart-item-icon{font-size:24px;width:40px;text-align:center}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:13px;font-weight:600;color:var(--text)}
+.cart-item-price{font-size:12px;color:var(--a);font-weight:700}
+.cart-qty{display:flex;align-items:center;gap:6px}
+.qty-btn{background:var(--bg2);border:1px solid var(--border2);border-radius:4px;width:24px;height:24px;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.qty-num{font-size:13px;font-weight:600;min-width:20px;text-align:center}
+.cart-remove{background:none;border:none;color:var(--text3);cursor:pointer;font-size:16px;padding:4px}
+.cart-total{display:flex;justify-content:space-between;padding-top:.75rem;font-size:15px;font-weight:700;color:var(--a);margin-top:.5rem;border-top:1.5px solid var(--border2)}
+.checkout-btn{width:100%;margin-top:.75rem;padding:12px;background:var(--gold2);color:#1a1a1a;border:none;border-radius:var(--rl);font-size:14px;font-weight:700;cursor:pointer;letter-spacing:.03em}
+.checkout-btn:hover{background:#c9a000}
+.empty-cart{text-align:center;padding:1.5rem;color:var(--text3);font-size:13px}
+
+.hidden{display:none}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">✦<span>霊感サロン SAKI</span>✦</div>
+    <nav>
+      <button class="nav-btn active" id="navUranai" onclick="showPage('uranai')">占い予約</button>
+      <button class="nav-btn" id="navShop" onclick="showPage('shop')">パワーストーン</button>
+    </nav>
+    <button class="cart-btn" onclick="toggleCart()">
+      🛒 カート <span class="cart-count" id="cartCount">0</span>
+    </button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-stars">★ ✦ ★ ✦ ★</div>
+  <h1>霊感サロン SAKI</h1>
+  <p>仏教占い・霊視・カムタカナタロット・四柱推命<br>完全予約制｜オンライン対応｜パワーストーン販売</p>
+  <div class="hero-tabs">
+    <button class="hero-tab active" id="htab1" onclick="showPage('uranai')">占い予約</button>
+    <button class="hero-tab" id="htab2" onclick="showPage('shop')">パワーストーンショップ</button>
+  </div>
+</div>
+
+<!-- ═══════════════ 占い予約ページ ═══════════════ -->
+<div id="pageUranai">
+<main>
+
+  <!-- 料金表 -->
+  <div class="price-section">
+    <div class="sec-title">鑑定メニュー & 料金表</div>
+
+    <div class="price-grid">
+      <!-- 仏教占い -->
+      <div class="price-card" style="border-top:4px solid #8B4513">
+        <div class="price-card-head">
+          <div class="price-card-type">仏教占い</div>
+          <div class="price-card-name">Buddhist Divination</div>
+          <div class="price-card-desc">釈尊の智慧と九星・八卦を組み合わせ、生きる指針と業（カルマ）の流れを読み解く伝統的な鑑定法。</div>
+        </div>
+        <div class="price-card-body">
+          <div class="price-row"><span class="price-row-label">ライト相談<br><small>30分</small></span><span class="price-row-val">¥5,500</span></div>
+          <div class="price-row"><span class="price-row-label">スタンダード<br><small>60分</small></span><span class="price-row-val">¥11,000<span class="price-badge pop">人気</span></span></div>
+          <div class="price-row"><span class="price-row-label">総合業・縁鑑定<br><small>90分</small></span><span class="price-row-val">¥18,700</span></div>
+          <div class="price-row"><span class="price-row-label">家系・先祖霊鑑定<br><small>120分</small></span><span class="price-row-val">¥27,500</span></div>
+          <button class="price-card-btn" onclick="startReservation('仏教占い（スタンダード60分）','¥11,000','60')">この鑑定を予約する →</button>
+        </div>
+      </div>
+
+      <!-- 霊視 -->
+      <div class="price-card" style="border-top:4px solid #4b0082">
+        <div class="price-card-head">
+          <div class="price-card-type">霊視</div>
+          <div class="price-card-name">Spiritual Vision</div>
+          <div class="price-card-desc">先天的な霊感能力で守護霊・土地霊・縁霊のメッセージを直接受信。写真や名前からも霊的エネルギーを読み取ります。</div>
+        </div>
+        <div class="price-card-body">
+          <div class="price-row"><span class="price-row-label">スポット霊視<br><small>20分</small></span><span class="price-row-val">¥6,600</span></div>
+          <div class="price-row"><span class="price-row-label">スタンダード<br><small>45分</small></span><span class="price-row-val">¥13,200<span class="price-badge pop">人気</span></span></div>
+          <div class="price-row"><span class="price-row-label">深層霊視<br><small>75分</small></span><span class="price-row-val">¥22,000</span></div>
+          <div class="price-row"><span class="price-row-label">遠隔霊視・浄化<br><small>90分</small></span><span class="price-row-val">¥33,000</span></div>
+          <button class="price-card-btn" onclick="startReservation('霊視（スタンダード45分）','¥13,200','45')">この鑑定を予約する →</button>
+        </div>
+      </div>
+
+      <!-- カムタカナタロット -->
+      <div class="price-card" style="border-top:4px solid #1a6b5a">
+        <div class="price-card-head">
+          <div class="price-card-type">カムタカナタロット</div>
+          <div class="price-card-name">Kamutakana Tarot</div>
+          <div class="price-card-desc">神・高・名の三つの霊的叡智を組み込んだオリジナルタロット。カードと霊感を融合させた独自のリーディング法。</div>
+        </div>
+        <div class="price-card-body">
+          <div class="price-row"><span class="price-row-label">ワンオラクル<br><small>15分</small></span><span class="price-row-val">¥3,300</span></div>
+          <div class="price-row"><span class="price-row-label">スタンダード<br><small>30分</small></span><span class="price-row-val">¥6,600<span class="price-badge pop">人気</span></span></div>
+          <div class="price-row"><span class="price-row-label">フルリーディング<br><small>60分</small></span><span class="price-row-val">¥12,100</span></div>
+          <div class="price-row"><span class="price-row-label">人生総合鑑定<br><small>90分</small></span><span class="price-row-val">¥19,800</span></div>
+          <button class="price-card-btn" onclick="startReservation('カムタカナタロット（スタンダード30分）','¥6,600','30')">この鑑定を予約する →</button>
+        </div>
+      </div>
+
+      <!-- 四柱推命 -->
+      <div class="price-card" style="border-top:4px solid #1a3a6b">
+        <div class="price-card-head">
+          <div class="price-card-type">四柱推命</div>
+          <div class="price-card-name">Shichuu Suimei</div>
+          <div class="price-card-desc">生年月日時から命式を算出し、運命・性格・相性・大運を精密に鑑定。人生の転機・開運法も詳しくお伝えします。</div>
+        </div>
+        <div class="price-card-body">
+          <div class="price-row"><span class="price-row-label">基本命式鑑定<br><small>45分</small></span><span class="price-row-val">¥8,800</span></div>
+          <div class="price-row"><span class="price-row-label">総合鑑定<br><small>75分</small></span><span class="price-row-val">¥16,500<span class="price-badge pop">人気</span></span></div>
+          <div class="price-row"><span class="price-row-label">大運・流年詳細<br><small>100分</small></span><span class="price-row-val">¥24,200</span></div>
+          <div class="price-row"><span class="price-row-label">家族・相性込み<br><small>120分</small></span><span class="price-row-val">¥33,000</span></div>
+          <button class="price-card-btn" onclick="startReservation('四柱推命（総合鑑定75分）','¥16,500','75')">この鑑定を予約する →</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">※ 料金は全て税込表示です。オンライン（Zoom/電話）・対面どちらもご対応可能です。初回ご予約の方には初回割引（10%OFF）が自動適用されます。</div>
+  </div>
+
+  <!-- 予約フォーム -->
+  <div class="res-section" id="reservationSection">
+    <div class="sec-title" style="margin-bottom:1rem">予約フォーム</div>
+
+    <div class="step-bar" id="stepBar">
+      <div class="step active" id="rs1"><span class="step-num">1</span>メニュー</div>
+      <div class="step" id="rs2"><span class="step-num">2</span>占い師</div>
+      <div class="step" id="rs3"><span class="step-num">3</span>日時</div>
+      <div class="step" id="rs4"><span class="step-num">4</span>お客様情報</div>
+      <div class="step" id="rs5"><span class="step-num">5</span>確認</div>
+    </div>
+
+    <!-- Step 1: メニュー -->
+    <div id="rv1">
+      <div class="sub-title">鑑定メニューを選んでください</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:1rem">
+        <div class="ft-card" style="text-align:left;padding:1rem" onclick="selectMenuCard(this,'仏教占い（スタンダード 60分）','¥11,000','60')">
+          <div style="font-size:22px;margin-bottom:.4rem">🪷</div>
+          <div style="font-size:13px;font-weight:700;color:var(--a)">仏教占い</div>
+          <div style="font-size:11px;color:var(--text2)">スタンダード 60分</div>
+          <div style="font-size:14px;font-weight:700;color:var(--a);margin-top:.3rem">¥11,000</div>
+        </div>
+        <div class="ft-card" style="text-align:left;padding:1rem" onclick="selectMenuCard(this,'霊視（スタンダード 45分）','¥13,200','45')">
+          <div style="font-size:22px;margin-bottom:.4rem">🔮</div>
+          <div style="font-size:13px;font-weight:700;color:var(--a)">霊視</div>
+          <div style="font-size:11px;color:var(--text2)">スタンダード 45分</div>
+          <div style="font-size:14px;font-weight:700;color:var(--a);margin-top:.3rem">¥13,200</div>
+        </div>
+        <div class="ft-card" style="text-align:left;padding:1rem" onclick="selectMenuCard(this,'カムタカナタロット（スタンダード 30分）','¥6,600','30')">
+          <div style="font-size:22px;margin-bottom:.4rem">🃏</div>
+          <div style="font-size:13px;font-weight:700;color:var(--a)">カムタカナタロット</div>
+          <div style="font-size:11px;color:var(--text2)">スタンダード 30分</div>
+          <div style="font-size:14px;font-weight:700;color:var(--a);margin-top:.3rem">¥6,600</div>
+        </div>
+        <div class="ft-card" style="text-align:left;padding:1rem" onclick="selectMenuCard(this,'四柱推命（総合鑑定 75分）','¥16,500','75')">
+          <div style="font-size:22px;margin-bottom:.4rem">⭐</div>
+          <div style="font-size:13px;font-weight:700;color:var(--a)">四柱推命</div>
+          <div style="font-size:11px;color:var(--text2)">総合鑑定 75分</div>
+          <div style="font-size:14px;font-weight:700;color:var(--a);margin-top:.3rem">¥16,500</div>
+        </div>
+      </div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:.75rem">※ 詳細メニュー・時間変更は上の料金表から「この鑑定を予約する」ボタンをご利用ください。</div>
+      <button class="btn btn-off" id="rn1" disabled onclick="rGoTo(2)">次へ：占い師を選ぶ →</button>
+    </div>
+
+    <!-- Step 2: 占い師 -->
+    <div id="rv2" class="hidden">
+      <div class="sub-title">担当占い師を選んでください</div>
+      <div class="ft-grid">
+        <div class="ft-card" onclick="selectFT(this,'サキ先生')">
+          <div class="ft-saki-badge">✦ 看板占い師</div>
+          <div class="ft-avatar">🌸</div>
+          <div class="ft-name">サキ先生</div>
+          <div class="ft-spec">仏教占い・霊視・カムタカナタロット・四柱推命 全対応<br>霊感歴20年以上</div>
+          <div class="ft-rating">★★★★★ 5.0</div>
+        </div>
+        <div class="ft-card" onclick="selectFT(this,'凜花（りんか）先生')">
+          <div class="ft-avatar">🌙</div>
+          <div class="ft-name">凜花（りんか）先生</div>
+          <div class="ft-spec">霊視・タロット専門<br>守護霊メッセージ特化</div>
+          <div class="ft-rating">★★★★★ 4.9</div>
+        </div>
+        <div class="ft-card" onclick="selectFT(this,'蒼天（そうてん）先生')">
+          <div class="ft-avatar">☯</div>
+          <div class="ft-name">蒼天（そうてん）先生</div>
+          <div class="ft-spec">仏教占い・四柱推命専門<br>東洋占術一筋30年</div>
+          <div class="ft-rating">★★★★☆ 4.8</div>
+        </div>
+        <div class="ft-card" onclick="selectFT(this,'先生おまかせ')">
+          <div class="ft-avatar" style="font-size:20px">◎</div>
+          <div class="ft-name">先生おまかせ</div>
+          <div class="ft-spec">空き状況でベストな先生をご案内。最速でご予約いただけます。</div>
+          <div class="ft-rating" style="color:var(--text2)">– 最速マッチング –</div>
+        </div>
+      </div>
+      <button class="btn btn-off" id="rn2" disabled onclick="rGoTo(3)">次へ：日時を選ぶ →</button>
+    </div>
+
+    <!-- Step 3: 日時 -->
+    <div id="rv3" class="hidden">
+      <div class="sub-title">ご希望の日付を選んでください</div>
+      <div class="cal-header">
+        <button class="cal-nav" onclick="prevM()">‹ 前月</button>
+        <div class="cal-month-lbl" id="calLbl"></div>
+        <button class="cal-nav" onclick="nextM()">次月 ›</button>
+      </div>
+      <div class="cal-grid" id="calGrid"></div>
+      <div id="timeWrap" class="hidden">
+        <div class="sub-title" id="timeLbl">時間帯を選んでください</div>
+        <div class="time-grid" id="timeGrid"></div>
+      </div>
+      <button class="btn btn-off" id="rn3" style="margin-top:.75rem" disabled onclick="rGoTo(4)">次へ：お客様情報 →</button>
+    </div>
+
+    <!-- Step 4: お客様情報 -->
+    <div id="rv4" class="hidden">
+      <div class="sub-title">お客様情報をご入力ください</div>
+      <div class="form-grid">
+        <div><div class="form-lbl">お名前<span>*</span></div><input type="text" id="fName" placeholder="山田 花子" oninput="chk4()"></div>
+        <div><div class="form-lbl">フリガナ<span>*</span></div><input type="text" id="fKana" placeholder="ヤマダ ハナコ" oninput="chk4()"></div>
+      </div>
+      <div class="form-grid">
+        <div><div class="form-lbl">メールアドレス<span>*</span></div><input type="email" id="fEmail" placeholder="example@mail.com" oninput="chk4()"></div>
+        <div><div class="form-lbl">電話番号</div><input type="tel" id="fTel" placeholder="090-0000-0000"></div>
+      </div>
+      <div class="form-grid">
+        <div><div class="form-lbl">生年月日<span>*</span></div><input type="date" id="fBirth" oninput="chk4()"></div>
+        <div><div class="form-lbl">鑑定形式<span>*</span></div>
+          <select id="fFormat" onchange="chk4()">
+            <option value="">選択してください</option>
+            <option>対面（サロンにて）</option>
+            <option>オンライン（Zoom）</option>
+            <option>電話</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid single">
+        <div><div class="form-lbl">ご相談内容（任意）</div>
+          <textarea id="fNote" placeholder="ご相談されたい内容を簡単にお書きください。事前にお伝えいただくと鑑定がよりスムーズになります。"></textarea>
+        </div>
+      </div>
+      <button class="btn btn-off" id="rn4" disabled onclick="rGoTo(5)">確認画面へ →</button>
+    </div>
+
+    <!-- Step 5: 確認 -->
+    <div id="rv5" class="hidden">
+      <div class="sub-title">予約内容の確認</div>
+      <div class="summary-box">
+        <div class="sum-row"><span>鑑定メニュー</span><span id="cf-menu">–</span></div>
+        <div class="sum-row"><span>担当占い師</span><span id="cf-ft">–</span></div>
+        <div class="sum-row"><span>鑑定日時</span><span id="cf-dt">–</span></div>
+        <div class="sum-row"><span>鑑定形式</span><span id="cf-fmt">–</span></div>
+        <div class="sum-row"><span>お名前</span><span id="cf-name">–</span></div>
+        <div class="sum-row"><span>メール</span><span id="cf-email">–</span></div>
+        <div class="sum-row total"><span>ご料金</span><span id="cf-price">–</span></div>
+      </div>
+      <div class="notice">ご予約完了後、登録メールへ確認メールをお送りします。キャンセルは鑑定日の前日17時まで無料です。</div>
+      <button class="btn btn-main" style="margin-top:1rem" onclick="submitRes()">予約を確定する ✦</button>
+    </div>
+
+    <!-- Step 6: 完了 -->
+    <div id="rv6" class="hidden">
+      <div class="success-box">
+        <div class="success-icon">✓</div>
+        <h2 style="font-size:19px;font-weight:700;color:var(--a);margin-bottom:.5rem">ご予約が完了しました</h2>
+        <p style="font-size:13px;color:var(--text2);margin-bottom:1.25rem" id="succMsg2"></p>
+        <div class="summary-box" style="max-width:380px;margin:0 auto 1.25rem;text-align:left">
+          <div class="sum-row"><span>予約番号</span><span id="bkNum" style="font-weight:700;color:var(--a)"></span></div>
+          <div class="sum-row"><span>鑑定日時</span><span id="bkDt"></span></div>
+          <div class="sum-row total"><span>ご料金</span><span id="bkPrice"></span></div>
+        </div>
+        <button class="btn btn-main" style="max-width:220px;margin:0 auto;display:block" onclick="resetRes()">はじめに戻る</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<!-- ═══════════════ パワーストーンページ ═══════════════ -->
+<div id="pageShop" class="hidden">
+<main>
+  <div class="sec-title">パワーストーン ショップ</div>
+
+  <div class="shop-filter">
+    <button class="filter-btn active" onclick="filterStone(this,'all')">すべて</button>
+    <button class="filter-btn" onclick="filterStone(this,'love')">恋愛・縁結び</button>
+    <button class="filter-btn" onclick="filterStone(this,'money')">金運・仕事</button>
+    <button class="filter-btn" onclick="filterStone(this,'heal')">ヒーリング・癒し</button>
+    <button class="filter-btn" onclick="filterStone(this,'protect')">魔除け・守護</button>
+    <button class="filter-btn" onclick="filterStone(this,'power')">開運・パワー</button>
+  </div>
+
+  <div class="stone-grid" id="stoneGrid"></div>
+
+  <div id="cartWrap" class="hidden">
+    <div class="cart-panel">
+      <div class="sub-title" style="margin-bottom:1rem">🛒 カートの中身</div>
+      <div id="cartItems"></div>
+      <div class="cart-total"><span>合計</span><span id="cartTotalPrice">¥0</span></div>
+      <button class="checkout-btn" onclick="checkout()">ご注文手続きへ進む ›</button>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<script>
+// ─── STATE ──────────────────────────────────────────
+let rState={menu:'',price:'',min:'',ft:'',date:'',time:''};
+let rYear=new Date().getFullYear(), rMonth=new Date().getMonth();
+const MONTHS=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+const DOW=['日','月','火','水','木','金','土'];
+const TIMES=['10:00','10:30','11:00','11:30','13:00','13:30','14:00','14:30','15:00','15:30','16:00','17:00','18:00','19:00','19:30'];
+const FULL=['10:30','14:30','19:00'];
+let cart={};
+
+// ─── PAGE SWITCH ─────────────────────────────────────
+function showPage(p){
+  document.getElementById('pageUranai').classList.toggle('hidden', p!=='uranai');
+  document.getElementById('pageShop').classList.toggle('hidden', p!=='shop');
+  ['navUranai','navShop'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(p==='uranai'?'navUranai':'navShop').classList.add('active');
+  ['htab1','htab2'].forEach(id=>document.getElementById(id).classList.remove('active'));
+  document.getElementById(p==='uranai'?'htab1':'htab2').classList.add('active');
+  if(p==='shop') renderStones('all');
+}
+
+// ─── RESERVATION ─────────────────────────────────────
+function startReservation(menu,price,min){
+  rState.menu=menu; rState.price=price; rState.min=min;
+  document.querySelectorAll('#rv1 .ft-card').forEach(c=>{
+    const mname=c.querySelector('.ft-card div:nth-child(2)')?.textContent||'';
+    if(menu.includes(mname.trim())) c.classList.add('selected');
+    else c.classList.remove('selected');
+  });
+  const b=document.getElementById('rn1');
+  b.classList.remove('btn-off');b.classList.add('btn-main');b.removeAttribute('disabled');
+  rGoTo(1);
+  setTimeout(()=>document.getElementById('reservationSection').scrollIntoView({behavior:'smooth',block:'start'}),100);
+}
+function selectMenuCard(el,menu,price,min){
+  document.querySelectorAll('#rv1 .ft-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected');
+  rState.menu=menu;rState.price=price;rState.min=min;
+  const b=document.getElementById('rn1');
+  b.classList.remove('btn-off');b.classList.add('btn-main');b.removeAttribute('disabled');
+}
+function selectFT(el,name){
+  document.querySelectorAll('#rv2 .ft-card').forEach(c=>c.classList.remove('selected'));
+  el.classList.add('selected'); rState.ft=name;
+  const b=document.getElementById('rn2');
+  b.classList.remove('btn-off');b.classList.add('btn-main');b.removeAttribute('disabled');
+}
+function renderCal(){
+  const g=document.getElementById('calGrid');
+  document.getElementById('calLbl').textContent=rYear+'年 '+MONTHS[rMonth];
+  g.innerHTML='';
+  DOW.forEach(d=>{const el=document.createElement('div');el.className='cal-dow';el.textContent=d;g.appendChild(el);});
+  const first=new Date(rYear,rMonth,1).getDay();
+  const days=new Date(rYear,rMonth+1,0).getDate();
+  const today=new Date();
+  for(let i=0;i<first;i++){const el=document.createElement('div');el.className='cal-day empty';g.appendChild(el);}
+  for(let d=1;d<=days;d++){
+    const el=document.createElement('div');el.className='cal-day';el.textContent=d;
+    const dt=new Date(rYear,rMonth,d);
+    const ds=rYear+'/'+(String(rMonth+1).padStart(2,'0'))+'/'+String(d).padStart(2,'0');
+    if(dt<new Date(today.getFullYear(),today.getMonth(),today.getDate()))el.classList.add('past');
+    else{
+      el.onclick=()=>selectDay(d);
+      if(dt.toDateString()===today.toDateString())el.classList.add('today');
+      if(rState.date===ds)el.classList.add('selected');
+    }
+    g.appendChild(el);
+  }
+}
+function selectDay(d){
+  const ds=rYear+'/'+(String(rMonth+1).padStart(2,'0'))+'/'+String(d).padStart(2,'0');
+  rState.date=ds; rState.time='';
+  const b=document.getElementById('rn3');b.classList.add('btn-off');b.classList.remove('btn-main');b.setAttribute('disabled','');
+  renderCal();
+  document.getElementById('timeWrap').classList.remove('hidden');
+  document.getElementById('timeLbl').textContent=ds+' の時間帯を選んでください';
+  const tg=document.getElementById('timeGrid'); tg.innerHTML='';
+  TIMES.forEach(t=>{
+    const el=document.createElement('div');el.className='time-btn';
+    if(FULL.includes(t)){el.classList.add('full');el.innerHTML=t+'<br><span style="font-size:9px">満員</span>';}
+    else{el.textContent=t;el.onclick=()=>selTime(el,t);}
+    tg.appendChild(el);
+  });
+}
+function selTime(el,t){
+  rState.time=t;
+  document.querySelectorAll('.time-btn').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  const b=document.getElementById('rn3');b.classList.remove('btn-off');b.classList.add('btn-main');b.removeAttribute('disabled');
+}
+function prevM(){if(rMonth===0){rMonth=11;rYear--;}else rMonth--;renderCal();}
+function nextM(){if(rMonth===11){rMonth=0;rYear++;}else rMonth++;renderCal();}
+function chk4(){
+  const ok=document.getElementById('fName').value&&document.getElementById('fKana').value&&
+    document.getElementById('fEmail').value&&document.getElementById('fBirth').value&&
+    document.getElementById('fFormat').value;
+  const b=document.getElementById('rn4');
+  if(ok){b.classList.remove('btn-off');b.classList.add('btn-main');b.removeAttribute('disabled');}
+  else{b.classList.add('btn-off');b.classList.remove('btn-main');b.setAttribute('disabled','');}
+}
+function rGoTo(n){
+  [1,2,3,4,5,6].forEach(i=>document.getElementById('rv'+i).classList.add('hidden'));
+  document.getElementById('rv'+n).classList.remove('hidden');
+  [1,2,3,4,5].forEach(i=>{
+    const s=document.getElementById('rs'+i);
+    s.classList.remove('active','done');
+    if(i===n)s.classList.add('active');
+    else if(i<n)s.classList.add('done');
+  });
+  if(n===3)renderCal();
+  if(n===5){
+    document.getElementById('cf-menu').textContent=rState.menu;
+    document.getElementById('cf-ft').textContent=rState.ft;
+    document.getElementById('cf-dt').textContent=rState.date+' '+rState.time;
+    document.getElementById('cf-fmt').textContent=document.getElementById('fFormat').value;
+    document.getElementById('cf-name').textContent=document.getElementById('fName').value;
+    document.getElementById('cf-email').textContent=document.getElementById('fEmail').value;
+    document.getElementById('cf-price').textContent=rState.price;
+  }
+}
+function submitRes(){
+  const num='SK-'+Date.now().toString().slice(-6);
+  document.getElementById('bkNum').textContent=num;
+  document.getElementById('bkDt').textContent=rState.date+' '+rState.time;
+  document.getElementById('bkPrice').textContent=rState.price;
+  document.getElementById('succMsg2').textContent=document.getElementById('fEmail').value+' へ確認メールをお送りしました。';
+  rGoTo(6);
+}
+function resetRes(){
+  rState={menu:'',price:'',min:'',ft:'',date:'',time:''};
+  rYear=new Date().getFullYear();rMonth=new Date().getMonth();
+  document.querySelectorAll('.ft-card').forEach(c=>c.classList.remove('selected'));
+  ['fName','fKana','fEmail','fTel','fBirth','fNote'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  const fs=document.getElementById('fFormat');if(fs)fs.value='';
+  document.getElementById('timeWrap').classList.add('hidden');
+  rGoTo(1);
+}
+
+// ─── STONES DATA ─────────────────────────────────────
+const STONES=[
+  {id:1,icon:'💎',name:'アメジスト ブレスレット',effect:'直感力・霊的保護',desc:'高い霊的浄化力を持つ紫水晶。守護と直感を高め邪気を払います。',price:4800,orig:null,tag:'pop',cat:'protect'},
+  {id:2,icon:'🌹',name:'ローズクォーツ 原石',effect:'愛情・縁結び',desc:'愛と美の石。恋愛運を引き上げ、良縁を引き寄せる最強の縁結び石。',price:3200,orig:null,tag:'pop',cat:'love'},
+  {id:3,icon:'✨',name:'シトリン タンブル',effect:'金運・成功',desc:'黄金の輝きを持つ商売繁盛の石。金運・仕事運を強力にアップ。',price:2800,orig:3500,tag:'sale',cat:'money'},
+  {id:4,icon:'🌑',name:'ブラックトルマリン',effect:'魔除け・浄化',desc:'最強の魔除け石。悪いエネルギーをシャットアウトし空間を守護。',price:5500,orig:null,tag:'new',cat:'protect'},
+  {id:5,icon:'🔵',name:'ラピスラズリ 勾玉',effect:'知恵・精神力',desc:'王の石とも呼ばれる神聖な青石。精神を高め、真実を見抜く力を授ける。',price:6800,orig:null,tag:null,cat:'power'},
+  {id:6,icon:'🟢',name:'グリーンアベンチュリン',effect:'チャンス・幸運',desc:'幸運を呼ぶ冒険の石。新しい挑戦や変化の運気を引き寄せます。',price:2200,orig:null,tag:null,cat:'money'},
+  {id:7,icon:'🔴',name:'ガーネット ブレスレット',effect:'恋愛成就・情熱',desc:'情熱と愛を燃やす深紅の石。片思いの成就や関係強化に強力。',price:5200,orig:null,tag:'pop',cat:'love'},
+  {id:8,icon:'⚪',name:'ムーンストーン カボション',effect:'直感・女性性',desc:'月の女神の石。直感を研ぎ澄まし、感情のバランスを整えます。',price:3800,orig:5000,tag:'sale',cat:'heal'},
+  {id:9,icon:'🟡',name:'タイガーアイ 原石',effect:'意志力・金運',desc:'鷹の眼の石。意志力を高め、金運・勝負運を強力にサポート。',price:3300,orig:null,tag:null,cat:'money'},
+  {id:10,icon:'💠',name:'アクアマリン タンブル',effect:'癒し・コミュ力',desc:'海の石。心を穏やかにし、コミュニケーション能力と癒しをもたらす。',price:4200,orig:null,tag:'new',cat:'heal'},
+  {id:11,icon:'🟣',name:'スギライト ブレスレット',effect:'霊的覚醒・保護',desc:'最高の霊的保護石。霊感を高め、ネガティブエネルギーを完全遮断。',price:12000,orig:null,tag:null,cat:'protect'},
+  {id:12,icon:'🌟',name:'クリアクォーツ クラスター',effect:'浄化・増幅',desc:'万能の浄化石。全ての石のエネルギーを増幅し、空間全体を浄化。',price:7800,orig:9800,tag:'sale',cat:'power'},
+];
+
+let currentFilter='all';
+function renderStones(cat){
+  currentFilter=cat;
+  const g=document.getElementById('stoneGrid');
+  const filtered=cat==='all'?STONES:STONES.filter(s=>s.cat===cat);
+  g.innerHTML=filtered.map(s=>{
+    const tagHtml=s.tag?`<span class="stone-tag ${s.tag}">${s.tag==='pop'?'人気':s.tag==='new'?'NEW':'SALE'}</span>`:'';
+    const origHtml=s.orig?`<span class="stone-price-orig">¥${s.orig.toLocaleString()}</span>`:'';
+    const inCart=cart[s.id]?'added':'';
+    return `<div class="stone-card" data-id="${s.id}">
+      <div class="stone-img" style="background:var(--ap2)">${s.icon}${tagHtml}</div>
+      <div class="stone-body">
+        <div class="stone-name">${s.name}</div>
+        <div class="stone-effect">✦ ${s.effect}</div>
+        <div class="stone-desc">${s.desc}</div>
+        <div class="stone-footer">
+          <div><span class="stone-price">¥${s.price.toLocaleString()}</span>${origHtml}</div>
+          <button class="add-cart-btn ${inCart}" id="cb${s.id}" onclick="addCart(${s.id})">${inCart?'✓ 追加済':'カートへ'}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function filterStone(el,cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderStones(cat);
+}
+function addCart(id){
+  const s=STONES.find(x=>x.id===id);
+  if(!s)return;
+  cart[id]=cart[id]?{...cart[id],qty:cart[id].qty+1}:{...s,qty:1};
+  updateCartUI();
+  const btn=document.getElementById('cb'+id);
+  if(btn){btn.classList.add('added');btn.textContent='✓ 追加済';}
+}
+function updateCartUI(){
+  const items=Object.values(cart);
+  const total=items.reduce((a,b)=>a+b.price*b.qty,0);
+  const count=items.reduce((a,b)=>a+b.qty,0);
+  document.getElementById('cartCount').textContent=count;
+  const wrap=document.getElementById('cartWrap');
+  if(count>0){
+    wrap.classList.remove('hidden');
+    document.getElementById('cartItems').innerHTML=items.map(item=>`
+      <div class="cart-item">
+        <div class="cart-item-icon">${item.icon}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${item.name}</div>
+          <div class="cart-item-price">¥${item.price.toLocaleString()}</div>
+        </div>
+        <div class="cart-qty">
+          <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+          <span class="qty-num">${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty(${item.id},1)">＋</button>
+        </div>
+        <button class="cart-remove" onclick="removeCart(${item.id})">✕</button>
+      </div>`).join('');
+    document.getElementById('cartTotalPrice').textContent='¥'+total.toLocaleString();
+  } else {
+    wrap.classList.add('hidden');
+  }
+}
+function changeQty(id,delta){
+  if(!cart[id])return;
+  cart[id].qty+=delta;
+  if(cart[id].qty<=0){delete cart[id];const btn=document.getElementById('cb'+id);if(btn){btn.classList.remove('added');btn.textContent='カートへ';}}
+  updateCartUI();
+}
+function removeCart(id){
+  delete cart[id];
+  const btn=document.getElementById('cb'+id);
+  if(btn){btn.classList.remove('added');btn.textContent='カートへ';}
+  updateCartUI();
+}
+function toggleCart(){
+  if(Object.keys(cart).length===0){alert('カートは空です。');return;}
+  showPage('shop');
+  setTimeout(()=>document.getElementById('cartWrap').scrollIntoView({behavior:'smooth'}),100);
+}
+function checkout(){
+  const items=Object.values(cart);
+  const total=items.reduce((a,b)=>a+b.price*b.qty,0);
+  alert(`ご注文ありがとうございます！\n\n合計：¥${total.toLocaleString()}\n\nご注文確認メールをお送りします。\n（デモ版のため実際の決済は行われません）`);
+  cart={};updateCartUI();
+  document.getElementById('cartWrap').classList.add('hidden');
+  renderStones(currentFilter);
+}
+</script>
+</body>
+</html>
